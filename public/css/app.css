@@ -1,0 +1,382 @@
+@import url('https://api.fontshare.com/v2/css?f[]=plein@300,400,500,700,900&display=swap');
+
+/* =================================
+   PINJAMIN - GLOBAL
+================================= */
+
+:root {
+    --plum: #290044;
+    --purple: #500071;
+    --magenta: #8A2A78;
+    --cream: #EEE3B0;
+    --sidebar-bg: #F1EBF4;
+    --active-bg: #E8DCEB;
+    --text: #302638;
+    --muted: #827A87;
+    --border: #E9E5EC;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+}
+
+/* =================================
+   NAVBAR
+================================= */
+
+.topbar-custom {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(41, 0, 68, 0.025);
+}
+
+.topbar-custom .button-toggle-menu,
+.topbar-custom .nav-link {
+    color: #493653;
+}
+
+.topbar-custom .button-toggle-menu:hover,
+.topbar-custom .nav-link:hover {
+    color: var(--purple);
+}
+
+.topbar-custom h5 {
+    color: var(--plum);
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.topbar-custom .form-control {
+    border-radius: 9px;
+    border-color: var(--border);
+    font-family: 'Inter', sans-serif;
+}
+
+.topbar-custom .form-control:focus {
+    border-color: var(--magenta);
+    box-shadow: 0 0 0 3px rgba(80, 0, 113, 0.08);
+}
+
+.topbar-custom .profile-dropdown {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(41, 0, 68, 0.08);
+}
+
+.topbar-custom .dropdown-item:hover {
+    background: var(--sidebar-bg);
+    color: var(--purple);
+}
+
+.topbar-custom .avatar-sm {
+    width: 36px;
+    height: 36px;
+}
+
+/* =================================
+   SIDEBAR
+================================= */
+
+.app-sidebar-menu {
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
+    font-family: 'Inter', sans-serif;
+}
+
+.app-sidebar-menu .h-100 {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Logo */
+
+.sidebar-brand {
+    padding: 35px 24px 25px !important;
+    margin: 0 !important;
+    flex-shrink: 0;
+}
+
+.sidebar-brand a {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+}
+
+.sidebar-brand-name {
+    color: var(--plum);
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.sidebar-brand small {
+    color: var(--magenta);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-top: 5px;
+}
+
+/* Menu utama */
+
+#sidebar-menu .menu {
+    list-style: none;
+    padding: 0 14px;
+    margin: 0;
+}
+
+#sidebar-menu .menu-title {
+    color: #96899D;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 15px 12px 12px;
+}
+
+#sidebar-menu .menu-item {
+    margin-bottom: 4px;
+}
+
+#sidebar-menu .menu-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 11px 13px;
+    border-radius: 8px;
+    color: #62556A;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+#sidebar-menu .menu-link svg {
+    width: 20px !important;
+    height: 20px !important;
+    stroke-width: 2;
+    flex-shrink: 0;
+    color: currentColor;
+}
+
+#sidebar-menu .menu-link:hover {
+    background: var(--active-bg);
+    color: var(--purple);
+}
+
+#sidebar-menu .menu-link.active {
+    background: var(--active-bg);
+    color: var(--purple);
+    font-weight: 600;
+}
+
+/* Panah submenu */
+
+#sidebar-menu .submenu-arrow {
+    width: 15px !important;
+    height: 15px !important;
+    margin-left: auto;
+    transition: transform 0.2s ease;
+}
+
+#sidebar-menu [aria-expanded="true"] .submenu-arrow {
+    transform: rotate(180deg);
+}
+
+/* =================================
+   SUBMENU - GAYA SILVA
+================================= */
+
+#sidebar-menu .submenu {
+    list-style: none;
+    padding: 3px 0 8px 40px;
+    margin: 0;
+}
+
+#sidebar-menu .submenu li {
+    margin: 0;
+    padding: 0;
+}
+
+#sidebar-menu .submenu li a {
+    display: block;
+    padding: 10px 12px;
+    margin: 0;
+    border-radius: 8px;
+    color: #62556A;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-decoration: none;
+    background: transparent;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+#sidebar-menu .submenu li a:hover {
+    color: var(--purple);
+    background: var(--active-bg);
+}
+
+#sidebar-menu .submenu li a.active {
+    color: var(--purple);
+    font-weight: 600;
+    background: var(--active-bg);
+}
+
+/* =================================
+   AKUN DAN LOGOUT
+================================= */
+
+.sidebar-account {
+    margin: auto 14px 18px;
+    padding: 15px 12px 0;
+    border-top: 1px solid #DED3E3;
+    flex-shrink: 0;
+}
+
+.sidebar-account-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.sidebar-account-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--active-bg);
+    color: var(--purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sidebar-account-icon svg {
+    width: 17px;
+    height: 17px;
+}
+
+.sidebar-account-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-account-text strong {
+    color: var(--plum);
+    font-size: 12px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebar-account-text small {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+.sidebar-logout {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--magenta);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sidebar-logout:hover {
+    background: var(--active-bg);
+    color: var(--purple);
+}
+
+.sidebar-logout svg {
+    width: 17px;
+    height: 17px;
+}
+
+
+/* =================================
+   FINAL OVERRIDE - PLEIN & SIDEBAR
+================================= */
+
+/* Paksa font Plein pada seluruh sidebar */
+.app-sidebar-menu,
+.app-sidebar-menu *,
+.app-sidebar-menu a,
+.app-sidebar-menu span,
+.app-sidebar-menu small,
+.app-sidebar-menu strong,
+.app-sidebar-menu button {
+    font-family: 'Plein', sans-serif !important;
+}
+
+/* Logo lebih dekat ke bagian atas */
+.app-sidebar-menu .sidebar-brand {
+    padding: 12px 24px 24px !important;
+    margin: 0 !important;
+}
+
+/* Hilangkan ruang kosong tambahan Simplebar */
+.app-sidebar-menu [data-simplebar] .simplebar-content {
+    padding-top: 0 !important;
+}
+
+/* Atur ukuran dan ketebalan logo */
+.app-sidebar-menu .sidebar-brand-name {
+    font-family: 'Plein', sans-serif !important;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+/* Teks deskripsi logo */
+.app-sidebar-menu .sidebar-brand small {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.3px;
+    margin-top: 6px;
+}
+
+/* Menu utama */
+.app-sidebar-menu #sidebar-menu .menu-link {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* Submenu */
+.app-sidebar-menu #sidebar-menu .submenu li a {
+    font-size: 14px;
+    font-weight: 400;
+}
+
+/* Judul MENU */
+.app-sidebar-menu #sidebar-menu .menu-title {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Informasi akun */
+.app-sidebar-menu .sidebar-account-text strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.app-sidebar-menu .sidebar-account-text small {
+    font-size: 12px;
+    font-weight: 400;
+}

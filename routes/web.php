@@ -4,13 +4,14 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\KategoriController;
 
-// Menampilkan halaman login
+// Halaman Login
 Route::get('/', function () {
     return view('auth.login');
 })->name('login');
 
-// Memproses login
+// Proses Login
 Route::post('/login', function (Request $request) {
     $credentials = $request->validate([
         'email' => ['required', 'email'],
@@ -28,17 +29,24 @@ Route::post('/login', function (Request $request) {
     ])->onlyInput('email');
 })->name('login.store');
 
-// Halaman Home
-Route::get('/home', function () {
-    return view('home.index');
-})->middleware('auth')->name('home');
+// Halaman setelah login
+Route::middleware('auth')->group(function () {
 
-// Logout
-Route::post('/logout', function (Request $request) {
-    Auth::logout();
+    // Dashboard
+    Route::get('/home', function () {
+        return view('home.index');
+    })->name('home');
 
-    $request->session()->invalidate();
-    $request->session()->regenerateToken();
+    // Halaman Kategori
+    Route::resource('kategori', KategoriController::class);
 
-    return redirect()->route('login');
-})->name('logout');
+    // Logout
+    Route::post('/logout', function (Request $request) {
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login');
+    })->name('logout');
+});

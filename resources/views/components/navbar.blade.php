@@ -6,14 +6,14 @@
             <!-- Left Navbar -->
             <ul class="list-unstyled topnav-menu mb-0 d-flex align-items-center">
                 <li>
-                    <button class="button-toggle-menu nav-link">
+                    <button class="button-toggle-menu nav-link" type="button">
                         <i data-feather="menu" class="noti-icon"></i>
                     </button>
                 </li>
 
-                <li class="d-none d-lg-block ms-2">
-                    <h5 class="mb-0">
-                        @yield('page-title', 'Dashboard')
+                <li class="d-none d-sm-block ms-3">
+                    <h5 class="mb-0" id="greeting-text">
+                        Selamat datang, {{ Auth::user()->name }}!
                     </h5>
                 </li>
             </ul>
@@ -58,3 +58,42 @@
     </div>
 </div>
 <!-- Topbar End -->
+
+<!-- Greeting Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        function updateGreeting() {
+            const hour = Number(
+                new Intl.DateTimeFormat('id-ID', {
+                    timeZone: 'Asia/Jakarta',
+                    hour: '2-digit',
+                    hourCycle: 'h23'
+                }).format(new Date())
+            );
+
+            let greeting;
+
+            if (hour >= 5 && hour < 11) {
+                greeting = 'Selamat pagi';
+            } else if (hour >= 11 && hour < 15) {
+                greeting = 'Selamat siang';
+            } else if (hour >= 15 && hour < 18) {
+                greeting = 'Selamat sore';
+            } else {
+                greeting = 'Selamat malam';
+            }
+
+            const greetingElement = document.getElementById('greeting-text');
+
+            if (greetingElement) {
+                greetingElement.textContent =
+                    greeting + ', {{ Auth::user()->name }}!';
+            }
+        }
+
+        updateGreeting();
+
+        // Perbarui sapaan setiap menit
+        setInterval(updateGreeting, 60000);
+    });
+</script>

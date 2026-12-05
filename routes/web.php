@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\AlatController;
 
 // Halaman Login
 Route::get('/', function () {
@@ -32,15 +34,20 @@ Route::post('/login', function (Request $request) {
 // Halaman setelah login
 Route::middleware('auth')->group(function () {
 
-    // Dashboard
     Route::get('/home', function () {
         return view('home.index');
     })->name('home');
 
-    // Halaman Kategori
-    Route::resource('kategori', KategoriController::class);
 
-    // Logout
+    Route::resource('alat', AlatController::class)
+        ->only(['index', 'store', 'update', 'destroy']);
+
+    Route::resource('kategori', KategoriController::class)
+        ->only(['index', 'store', 'update', 'destroy']);
+
+    Route::resource('user', UserController::class)
+        ->only(['index', 'store', 'update', 'destroy']);
+
     Route::post('/logout', function (Request $request) {
         Auth::logout();
 

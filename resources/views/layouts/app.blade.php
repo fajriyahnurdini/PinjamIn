@@ -17,6 +17,8 @@
     <!-- PinjamIn Theme -->
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
 
+    <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" rel="stylesheet">
+
     @stack('styles')
 </head>
 
@@ -69,6 +71,8 @@
     <script src="{{ asset('silva/assets/libs/jquery.counterup/jquery.counterup.min.js') }}"></script>
     <script src="{{ asset('silva/assets/libs/feather-icons/feather.min.js') }}"></script>
     <script src="{{ asset('silva/assets/js/app.js') }}"></script>
+    <script src="{{ asset('js/app.js') }}"></script>
+
 
     @stack('scripts')
 

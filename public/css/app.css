@@ -1096,6 +1096,7 @@ body .topbar-custom {
 }
 
 
+
 /* ==========================================
    DATA ALAT - HYBRID TABLE
 ========================================== */
@@ -1104,9 +1105,27 @@ body .topbar-custom {
     vertical-align: middle;
 }
 
-.table-alat th {
+/* HEADER TABEL ALAT - SAMA DENGAN TABEL KATEGORI */
+.table-alat thead th {
+    background-color: #DDE1D0 !important;
+    color: #353D2D !important;
+    font-family: var(--font-primary);
+    font-weight: 600;
+    border-color: #DDE1D0 !important;
+    padding: 14px 16px;
+    vertical-align: middle;
     white-space: nowrap;
 }
+
+/* Sudut header tabel */
+.table-alat thead th:first-child {
+    border-top-left-radius: 8px;
+}
+
+.table-alat thead th:last-child {
+    border-top-right-radius: 8px;
+}
+
 
 .alat-thumbnail {
     width: 110px;

@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class AlatController extends Controller
 {
@@ -72,7 +74,6 @@ class AlatController extends Controller
         $validated = $request->validate([
             'kategori_id' => ['required', 'exists:kategoris,id'],
             'nama_alat' => ['required', 'string', 'max:255'],
-            'kode_alat' => ['required', 'string', 'max:255', 'unique:alat,kode_alat'],
             'jumlah' => ['required', 'integer', 'min:0'],
             'kondisi' => ['required', Rule::in([
                 'Baik',
@@ -85,8 +86,6 @@ class AlatController extends Controller
             'kategori_id.required' => 'Kategori alat wajib dipilih.',
             'kategori_id.exists' => 'Kategori yang dipilih tidak ditemukan.',
             'nama_alat.required' => 'Nama alat wajib diisi.',
-            'kode_alat.required' => 'Kode alat wajib diisi.',
-            'kode_alat.unique' => 'Kode alat sudah digunakan.',
             'jumlah.required' => 'Jumlah alat wajib diisi.',
             'jumlah.integer' => 'Jumlah alat harus berupa angka bulat.',
             'jumlah.min' => 'Jumlah alat tidak boleh kurang dari 0.',
@@ -100,7 +99,18 @@ class AlatController extends Controller
             $validated['foto'] = $request->file('foto')->store('alat', 'public');
         }
 
-        Alat::create($validated);
+        DB::transaction(function () use ($validated) {
+            // Buat kode sementara yang unik.
+            $validated['kode_alat'] = 'TEMP-' . Str::uuid();
+
+            // Simpan alat terlebih dahulu agar mendapatkan ID.
+            $alat = Alat::create($validated);
+
+            // Bentuk kode berdasarkan ID alat.
+            $alat->update([
+                'kode_alat' => 'ALT-' . str_pad($alat->id, 3, '0', STR_PAD_LEFT),
+            ]);
+        });
 
         return redirect()
             ->route('alat.index')
@@ -117,12 +127,6 @@ class AlatController extends Controller
         $validated = $request->validate([
             'kategori_id' => ['required', 'exists:kategoris,id'],
             'nama_alat' => ['required', 'string', 'max:255'],
-            'kode_alat' => [
-                'required',
-                'string',
-                'max:255',
-                Rule::unique('alat', 'kode_alat')->ignore($alat->id),
-            ],
             'jumlah' => ['required', 'integer', 'min:0'],
             'kondisi' => ['required', Rule::in([
                 'Baik',

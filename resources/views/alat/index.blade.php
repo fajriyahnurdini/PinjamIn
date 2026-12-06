@@ -76,14 +76,17 @@
 
                 <div class="col-lg-8">
                     <form action="{{ route('alat.index') }}" method="GET">
+
                         <div class="row g-2">
 
-                            <div class="col-md-5">
+                            {{-- Pencarian --}}
+                            <div class="col-12 col-md-4">
                                 <input type="text" name="search" class="form-control"
                                     placeholder="Cari nama atau kode alat..." value="{{ request('search') }}">
                             </div>
 
-                            <div class="col-md-3">
+                            {{-- Filter Kategori --}}
+                            <div class="col-12 col-md-3">
                                 <select name="kategori_id" class="form-select">
                                     <option value="">Semua Kategori</option>
                                     @foreach ($kategoris as $kategori)
@@ -95,7 +98,8 @@
                                 </select>
                             </div>
 
-                            <div class="col-md-2">
+                            {{-- Filter Kondisi --}}
+                            <div class="col-12 col-md-3">
                                 <select name="kondisi" class="form-select">
                                     <option value="">Semua Kondisi</option>
                                     <option value="Baik" {{ request('kondisi') == 'Baik' ? 'selected' : '' }}>
@@ -112,7 +116,8 @@
                                 </select>
                             </div>
 
-                            <div class="col-md-2 d-flex gap-1">
+                            {{-- Tombol Cari dan Reset --}}
+                            <div class="col-12 col-md-2 d-flex gap-1">
                                 <button type="submit" class="btn btn-tambah-kategori btn-search-icon" title="Cari"
                                     aria-label="Cari">
                                     <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/filled/search.svg"
@@ -125,6 +130,7 @@
                             </div>
 
                         </div>
+
                     </form>
                 </div>
 
@@ -314,16 +320,11 @@
                                 @enderror
                             </div>
 
-                            <div class="col-md-6 mb-3">
-                                <label for="kode_alat" class="form-label">
-                                    Kode Alat <span class="text-danger">*</span>
-                                </label>
-                                <input type="text" class="form-control" id="kode_alat" name="kode_alat"
-                                    value="{{ old('_modal') === 'tambah' ? old('kode_alat') : '' }}" maxlength="255"
-                                    placeholder="Contoh: ALT-001" required>
-                                @error('kode_alat')
-                                    <small class="text-danger">{{ $message }}</small>
-                                @enderror
+                            <div class="col-12 mb-3">
+                                <small class="text-muted">
+                                    <i data-feather="info" class="icon-sm me-1"></i>
+                                    Kode alat akan dibuat secara otomatis oleh sistem setelah data disimpan.
+                                </small>
                             </div>
 
                             <div class="col-md-6 mb-3">
@@ -522,10 +523,12 @@
 
                             <div class="col-md-6 mb-3">
                                 <label for="edit_kode_alat" class="form-label">
-                                    Kode Alat <span class="text-danger">*</span>
+                                    Kode Alat
                                 </label>
-                                <input type="text" class="form-control" id="edit_kode_alat" name="kode_alat"
-                                    maxlength="255" required>
+                                <input type="text" class="form-control" id="edit_kode_alat" readonly>
+                                <small class="text-muted">
+                                    Kode alat dibuat otomatis dan tidak dapat diubah.
+                                </small>
                             </div>
 
                             <div class="col-md-6 mb-3">
@@ -661,6 +664,6 @@
         </div>
     </div>
 
-    
-<script src="{{ asset('js/app.js') }}"></script>
+
+    <script src="{{ asset('js/app.js') }}"></script>
 @endsection

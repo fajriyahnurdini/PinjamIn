@@ -42,43 +42,43 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
-//greeting
+
+// GREETING BERDASARKAN WAKTU
 document.addEventListener('DOMContentLoaded', function () {
     const greetingElement = document.getElementById('greeting-text');
 
-    if (greetingElement) {
-        const userName = greetingElement.textContent
-            .replace(/^.*?,\s*/, '')
-            .replace(/!$/, '');
+    if (!greetingElement) return;
 
-        function updateGreeting() {
-            const hour = Number(
-                new Intl.DateTimeFormat('id-ID', {
-                    timeZone: 'Asia/Jakarta',
-                    hour: '2-digit',
-                    hourCycle: 'h23'
-                }).format(new Date())
-            );
+    const userName = greetingElement.dataset.userName;
 
-            let greeting;
+    function updateGreeting() {
+        const hour = Number(
+            new Intl.DateTimeFormat('id-ID', {
+                timeZone: 'Asia/Jakarta',
+                hour: '2-digit',
+                hourCycle: 'h23'
+            }).format(new Date())
+        );
 
-            if (hour >= 5 && hour < 11) {
-                greeting = 'Selamat pagi';
-            } else if (hour >= 11 && hour < 15) {
-                greeting = 'Selamat siang';
-            } else if (hour >= 15 && hour < 18) {
-                greeting = 'Selamat sore';
-            } else {
-                greeting = 'Selamat malam';
-            }
+        let greeting;
 
-            greetingElement.textContent = `${greeting}, ${userName}!`;
+        if (hour >= 5 && hour < 11) {
+            greeting = 'Selamat pagi';
+        } else if (hour >= 11 && hour < 15) {
+            greeting = 'Selamat siang';
+        } else if (hour >= 15 && hour < 18) {
+            greeting = 'Selamat sore';
+        } else {
+            greeting = 'Selamat malam';
         }
 
-        updateGreeting();
-        setInterval(updateGreeting, 60000);
+        greetingElement.textContent = `${greeting}, ${userName}!`;
     }
+
+    updateGreeting();
+    setInterval(updateGreeting, 60000);
 });
+
 
 
 /* ==========================================

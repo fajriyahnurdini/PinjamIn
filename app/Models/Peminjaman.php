@@ -4,45 +4,53 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Models\DetailPeminjaman;
 
 class Peminjaman extends Model
 {
     protected $table = 'peminjaman';
 
     protected $fillable = [
+        'kode_peminjaman',
         'user_id',
+        'tanggal_pengajuan',
+        'status',
+        'keperluan',
+
+        // Kolom lama dipertahankan untuk kompatibilitas.
         'alat_id',
         'tanggal_pinjam',
         'tanggal_kembali',
         'jumlah_pinjam',
-        'status',
-        'keperluan',
     ];
 
     protected function casts(): array
     {
         return [
+            'tanggal_pengajuan' => 'date',
             'tanggal_pinjam' => 'date',
             'tanggal_kembali' => 'date',
         ];
     }
 
-    // Relasi ke pengguna yang mengajukan peminjaman.
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    // Relasi ke alat yang dipinjam.
     public function alat(): BelongsTo
     {
         return $this->belongsTo(Alat::class, 'alat_id');
     }
 
-    // Relasi ke data pengembalian.
-    public function pengembalian(): HasOne
+    public function detailPeminjaman(): HasMany
     {
-        return $this->hasOne(Pengembalian::class, 'peminjaman_id');
+        return $this->hasMany(DetailPeminjaman::class, 'peminjaman_id');
+    }
+
+    public function pengembalians(): HasMany
+    {
+        return $this->hasMany(Pengembalian::class, 'peminjaman_id');
     }
 }

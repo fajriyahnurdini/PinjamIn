@@ -12,8 +12,7 @@
                 </li>
 
                 <li class="d-none d-sm-block ms-3">
-                    <h5 class="mb-0" id="greeting-text">
-                        Selamat datang, {{ Auth::user()->name }}!
+                    <h5 class="mb-0" id="greeting-text" data-user-name="{{ Auth::user()->name }}">
                     </h5>
                 </li>
             </ul>

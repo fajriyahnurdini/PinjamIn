@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AlatController;
+use App\Http\Controllers\PeminjamanController;
 
 // Halaman Login
 Route::get('/', function () {
@@ -47,6 +48,22 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('user', UserController::class)
         ->only(['index', 'store', 'update', 'destroy']);
+
+    // Peminjaman untuk Peminjam
+    Route::get('/peminjaman/katalog', [PeminjamanController::class, 'katalog'])
+        ->name('peminjaman.katalog');
+
+    Route::post('/peminjaman/keranjang/{alat}', [PeminjamanController::class, 'tambahKeranjang'])
+        ->name('peminjaman.keranjang.tambah');
+
+    Route::get('/peminjaman/keranjang', [PeminjamanController::class, 'keranjang'])
+        ->name('peminjaman.keranjang');
+
+    Route::patch('/peminjaman/keranjang/{alat}', [PeminjamanController::class, 'ubahJumlah'])
+        ->name('peminjaman.keranjang.ubah');
+
+    Route::delete('/peminjaman/keranjang/{alat}', [PeminjamanController::class, 'hapusKeranjang'])
+        ->name('peminjaman.keranjang.hapus');
 
     Route::post('/logout', function (Request $request) {
         Auth::logout();

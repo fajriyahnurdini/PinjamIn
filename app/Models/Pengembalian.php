@@ -4,7 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Models\DetailPengembalian;
 class Pengembalian extends Model
 {
     protected $table = 'pengembalians';
@@ -23,9 +24,16 @@ class Pengembalian extends Model
         ];
     }
 
-    // Relasi ke data peminjaman.
     public function peminjaman(): BelongsTo
     {
         return $this->belongsTo(Peminjaman::class, 'peminjaman_id');
+    }
+
+    public function detailPengembalian(): HasMany
+    {
+        return $this->hasMany(
+            DetailPengembalian::class,
+            'pengembalian_id'
+        );
     }
 }

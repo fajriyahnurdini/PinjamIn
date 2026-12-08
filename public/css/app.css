@@ -1200,3 +1200,189 @@ body .topbar-custom {
         min-width: 850px;
     }
 }
+
+
+/* =========================================
+   GRID CARD DATA ALAT
+========================================= */
+
+.alat-card-grid {
+    align-items: stretch;
+}
+
+.alat-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid #e5e8df;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(45, 54, 38, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.alat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 16px rgba(45, 54, 38, 0.10);
+}
+
+/* FOTO */
+.alat-card-image {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    border-radius: 9px;
+    background: #f1f2ec;
+}
+
+.alat-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.alat-card-no-image {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #899080;
+}
+
+.alat-card-no-image svg {
+    width: 34px;
+    height: 34px;
+}
+
+/* INFORMASI */
+.alat-card-body {
+    flex: 1;
+    padding: 14px 2px 10px;
+}
+
+.alat-card-title {
+    margin-bottom: 4px;
+    color: #353d2d;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.alat-card-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+    font-size: 13px;
+}
+
+.alat-card-info strong {
+    color: #424a38;
+    font-weight: 600;
+    text-align: right;
+}
+
+/* TOMBOL AKSI */
+.alat-card-actions {
+    display: flex;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #edf0e8;
+}
+
+.alat-card-actions button {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 7px;
+}
+
+.alat-card-actions .pinjamin-action-icon {
+    width: 19px;
+    height: 19px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 767.98px) {
+    .alat-card-image {
+        height: 180px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .alat-card-image {
+        height: 200px;
+    }
+}
+
+
+/* =========================================
+   CARD DATA ALAT - COMPACT 4 KOLOM
+========================================= */
+
+.alat-card {
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 7px rgba(45, 54, 38, 0.05);
+}
+
+/* Foto lebih pendek */
+.alat-card-image {
+    height: 125px;
+    border-radius: 8px;
+}
+
+/* Informasi lebih rapat */
+.alat-card-body {
+    padding: 10px 2px 6px;
+}
+
+.alat-card-title {
+    font-size: 15px;
+    margin-bottom: 2px;
+}
+
+.alat-card-body>small {
+    font-size: 11px;
+}
+
+.alat-card-info {
+    font-size: 12px;
+    margin-bottom: 6px;
+    gap: 5px;
+}
+
+.alat-card-info .badge {
+    font-size: 10px;
+}
+
+/* Tombol aksi lebih kecil */
+.alat-card-actions {
+    gap: 5px;
+    padding-top: 8px;
+}
+
+.alat-card-actions button {
+    height: 32px;
+    padding: 4px;
+}
+
+.alat-card-actions .pinjamin-action-icon {
+    width: 16px;
+    height: 16px;
+}
+
+/* Tampilan layar kecil */
+@media (max-width: 575.98px) {
+    .alat-card-image {
+        height: 160px;
+    }
+}

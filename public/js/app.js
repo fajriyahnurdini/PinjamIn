@@ -81,10 +81,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 
-/* ==========================================
-   DATA ALAT - JAVASCRIPT
-========================================== */
-
 document.addEventListener('DOMContentLoaded', function () {
 
     // Preview foto tambah dan edit

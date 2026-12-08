@@ -41,7 +41,10 @@
                                 id="menuMaster">
                                 <ul class="submenu">
                                     <li>
-                                        <a href="#">Data Alat</a>
+                                        <a href="{{ route('alat.index') }}"
+                                            class="{{ request()->routeIs('alat.*') ? 'active' : '' }}">
+                                            Alat
+                                        </a>
                                     </li>
 
                                     <li>

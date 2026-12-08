@@ -145,60 +145,50 @@
             </div>
 
             {{-- TABEL ALAT --}}
-            <div class="table-responsive">
-                <table class="table table-hover align-middle table-alat">
-                    <thead>
-                        <tr>
-                            <th width="65">No.</th>
-                            <th width="190" class="text-center">Foto dan Identitas Alat</th>
-                            <th>Kategori</th>
-                            <th width="100" class="text-center">Jumlah</th>
-                            <th width="140" class="text-center">Kondisi</th>
-                            <th width="150" class="text-center">Aksi</th>
-                        </tr>
-                    </thead>
 
-                    <tbody>
-                        @forelse ($alat as $item)
-                            <tr>
-                                <td>
-                                    {{ $alat->firstItem() + $loop->index }}
-                                </td>
+            {{-- GRID CARD ALAT --}}
+            <div class="row g-3 alat-card-grid">
 
-                                {{-- FOTO DI ATAS IDENTITAS --}}
-                                <td class="text-center">
-                                    <div class="d-flex flex-column align-items-center gap-2">
+                @forelse ($alat as $item)
+                    <div class="col-12 col-md-6 col-xl-3">
+                        <div class="alat-card h-100">
 
-                                        @if ($item->foto)
-                                            <img src="{{ asset('storage/' . $item->foto) }}"
-                                                alt="Foto {{ $item->nama_alat }}" class="alat-thumbnail">
-                                        @else
-                                            <div class="alat-thumbnail-placeholder">
-                                                <i data-feather="image"></i>
-                                            </div>
-                                        @endif
-
-                                        <div>
-                                            <div class="fw-semibold">
-                                                {{ $item->nama_alat }}
-                                            </div>
-                                            <small class="text-muted">
-                                                {{ $item->kode_alat }}
-                                            </small>
-                                        </div>
-
+                            {{-- FOTO ALAT --}}
+                            <div class="alat-card-image">
+                                @if ($item->foto)
+                                    <img src="{{ asset('storage/' . $item->foto) }}" alt="Foto {{ $item->nama_alat }}">
+                                @else
+                                    <div class="alat-card-no-image">
+                                        <i data-feather="image"></i>
+                                        <span>Foto belum tersedia</span>
                                     </div>
-                                </td>
+                                @endif
+                            </div>
 
-                                <td>
-                                    {{ $item->kategori->nama_kategori ?? '-' }}
-                                </td>
+                            {{-- INFORMASI ALAT --}}
+                            <div class="alat-card-body">
 
-                                <td class="text-center">
-                                    {{ $item->jumlah }}
-                                </td>
+                                <h5 class="alat-card-title">
+                                    {{ $item->nama_alat }}
+                                </h5>
 
-                                <td class="text-center">
+                                <small class="text-muted d-block mb-2">
+                                    {{ $item->kode_alat }}
+                                </small>
+
+                                <div class="alat-card-info">
+                                    <span class="text-muted">Kategori</span>
+                                    <strong>{{ $item->kategori->nama_kategori ?? '-' }}</strong>
+                                </div>
+
+                                <div class="alat-card-info">
+                                    <span class="text-muted">Jumlah</span>
+                                    <strong>{{ $item->jumlah }} unit</strong>
+                                </div>
+
+                                <div class="alat-card-info">
+                                    <span class="text-muted">Kondisi</span>
+
                                     @if ($item->kondisi === 'Baik')
                                         <span class="badge bg-success-subtle text-success">
                                             Baik
@@ -212,73 +202,74 @@
                                             Rusak Berat
                                         </span>
                                     @endif
-                                </td>
+                                </div>
 
-                                {{-- TOMBOL AKSI --}}
-                                <td class="text-center">
-                                    <div class="d-flex justify-content-center gap-1">
+                            </div>
 
-                                        {{-- DETAIL --}}
-                                        <button type="button" class="btn btn-sm btn-soft-primary btn-detail-alat"
-                                            data-nama="{{ $item->nama_alat }}" data-kode="{{ $item->kode_alat }}"
-                                            data-kategori="{{ $item->kategori->nama_kategori ?? '-' }}"
-                                            data-jumlah="{{ $item->jumlah }}" data-kondisi="{{ $item->kondisi }}"
-                                            data-deskripsi="{{ $item->deskripsi }}"
-                                            data-foto="{{ $item->foto ? asset('storage/' . $item->foto) : '' }}"
-                                            data-bs-toggle="modal" data-bs-target="#modalDetailAlat" title="Detail alat"
-                                            aria-label="Detail alat">
+                            {{-- TOMBOL AKSI --}}
+                            <div class="alat-card-actions">
 
-                                            <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/filled/eye.svg"
-                                                class="pinjamin-action-icon" alt="">
-                                        </button>
+                                {{-- DETAIL --}}
+                                <button type="button" class="btn btn-sm btn-soft-primary btn-detail-alat"
+                                    data-nama="{{ $item->nama_alat }}" data-kode="{{ $item->kode_alat }}"
+                                    data-kategori="{{ $item->kategori->nama_kategori ?? '-' }}"
+                                    data-jumlah="{{ $item->jumlah }}" data-kondisi="{{ $item->kondisi }}"
+                                    data-deskripsi="{{ $item->deskripsi }}"
+                                    data-foto="{{ $item->foto ? asset('storage/' . $item->foto) : '' }}"
+                                    data-bs-toggle="modal" data-bs-target="#modalDetailAlat" title="Detail alat"
+                                    aria-label="Detail alat">
 
-                                        {{-- EDIT --}}
-                                        <button type="button" class="btn btn-sm btn-soft-primary btn-edit-alat"
-                                            data-id="{{ $item->id }}" data-nama="{{ $item->nama_alat }}"
-                                            data-kode="{{ $item->kode_alat }}" data-kategori="{{ $item->kategori_id }}"
-                                            data-jumlah="{{ $item->jumlah }}" data-kondisi="{{ $item->kondisi }}"
-                                            data-deskripsi="{{ $item->deskripsi }}"
-                                            data-foto="{{ $item->foto ? asset('storage/' . $item->foto) : '' }}"
-                                            data-bs-toggle="modal" data-bs-target="#modalEditAlat" title="Edit alat"
-                                            aria-label="Edit alat">
+                                    <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/filled/eye.svg"
+                                        class="pinjamin-action-icon" alt="">
+                                </button>
 
-                                            <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/filled/pencil.svg"
-                                                class="pinjamin-action-icon" alt="">
-                                        </button>
+                                {{-- EDIT --}}
+                                <button type="button" class="btn btn-sm btn-soft-primary btn-edit-alat"
+                                    data-id="{{ $item->id }}" data-nama="{{ $item->nama_alat }}"
+                                    data-kode="{{ $item->kode_alat }}" data-kategori="{{ $item->kategori_id }}"
+                                    data-jumlah="{{ $item->jumlah }}" data-kondisi="{{ $item->kondisi }}"
+                                    data-deskripsi="{{ $item->deskripsi }}"
+                                    data-foto="{{ $item->foto ? asset('storage/' . $item->foto) : '' }}"
+                                    data-bs-toggle="modal" data-bs-target="#modalEditAlat" title="Edit alat"
+                                    aria-label="Edit alat">
 
-                                        {{-- HAPUS --}}
-                                        <button type="button" class="btn btn-sm btn-soft-danger btn-hapus-alat"
-                                            data-nama="{{ $item->nama_alat }}"
-                                            data-action="{{ route('alat.destroy', $item->id) }}" data-bs-toggle="modal"
-                                            data-bs-target="#modalHapusAlat" title="Hapus alat" aria-label="Hapus alat">
+                                    <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/filled/pencil.svg"
+                                        class="pinjamin-action-icon" alt="">
+                                </button>
 
-                                            <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/filled/trash.svg"
-                                                class="pinjamin-action-icon" alt="">
-                                        </button>
+                                {{-- HAPUS --}}
+                                <button type="button" class="btn btn-sm btn-soft-danger btn-hapus-alat"
+                                    data-nama="{{ $item->nama_alat }}"
+                                    data-action="{{ route('alat.destroy', $item->id) }}" data-bs-toggle="modal"
+                                    data-bs-target="#modalHapusAlat" title="Hapus alat" aria-label="Hapus alat">
 
-                                    </div>
-                                </td>
-                            </tr>
+                                    <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/filled/trash.svg"
+                                        class="pinjamin-action-icon" alt="">
+                                </button>
 
-                        @empty
-                            <tr>
-                                <td colspan="6" class="text-center py-5">
-                                    <i data-feather="package" style="width:40px;height:40px;"
-                                        class="text-muted mb-2"></i>
+                            </div>
 
-                                    <p class="text-muted mb-0">
-                                        Belum ada data alat.
-                                    </p>
+                        </div>
+                    </div>
 
-                                    <small class="text-muted">
-                                        Klik tombol Tambah Alat untuk membuat data baru.
-                                    </small>
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+                @empty
+                    <div class="col-12">
+                        <div class="text-center py-5">
+                            <i data-feather="package" style="width:40px;height:40px;" class="text-muted mb-2"></i>
+
+                            <p class="text-muted mb-0">
+                                Belum ada data alat.
+                            </p>
+
+                            <small class="text-muted">
+                                Klik tombol Tambah Alat untuk membuat data baru.
+                            </small>
+                        </div>
+                    </div>
+                @endforelse
+
             </div>
+
 
             {{-- PAGINATION --}}
             @if ($alat->hasPages())
